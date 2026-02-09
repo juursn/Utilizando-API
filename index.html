@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="Pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>GitHub</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            min-height: 100vh;
+            overflow-y: auto;
+
+            font-family: 'Poppins', Courier, monospace;
+        }
+        h1{
+            text-shadow: 0px 0px 15px rgb(36, 255, 244);
+            font-family: 'Montserrat';
+
+            font-size: 2.5em;
+            margin: 25px;
+        }
+
+        input#user{
+            border: none;
+            border-radius: 50px;
+
+            height: 25px;
+            margin-left: 5px;
+            padding: 8px;
+        }
+
+        button{
+            display: block;
+            border: solid 1px green;
+            font-family: 'Poppins';
+            
+            border-radius: 10px;
+            height: 25px;
+            width: 75px ;
+        }
+
+        li{
+            list-style: none;
+            text-align: center;
+
+            padding: 15px;
+            border-bottom: 1px solid gray;
+        }
+
+        ul > li a{
+            text-decoration: none;
+            color: lightgreen;
+        }
+
+    </style>
+</head>
+<body>
+    <h1 class="m-10">Perfis do GitHub</h1>
+    <div class="m-10">
+        <label for="user">Usuário</label>
+        <input type="text" id="user">
+        
+    </div><br>
+    <button onclick="getApi()">Buscar</button>
+
+    <ul class="m-10">
+
+    </ul>
+
+    <script>
+        function getApi(){
+            const ul = document.querySelector('ul')
+            ul.innerHTML = ''
+
+            const user = document.querySelector('#user').value
+
+            fetch(`https://api.github.com/users/${user}/repos`)
+                .then(async res =>{
+
+                    let data = await res.json()
+
+                    data.map( item =>{
+
+                        let li = document.createElement('li')
+                        li.classList.add('m-10')
+
+                        li.innerHTML = `<strong>${item.name}</strong><br>
+                        <a href = "${item.html_url}" target='_blank'>${item.html_url}<a>`
+
+                        ul.appendChild(li)
+
+                    })
+
+                    
+
+
+                })
+                .catch(e => {
+                    console.log(e)
+
+                    ul.innerHTML = ''
+                    let li = document.createElement('li')
+                    li.classList.add('m-10')
+                    li.innerHTML = '<strong>Erro ao buscar usuário!</strong>'
+
+                    ul.appendChild(li)
+                })
+        }
+    </script>
+</body>
+</html>
